@@ -1644,6 +1644,21 @@ add_executable(dbh_tree_item_colour_test
 target_link_libraries(dbh_tree_item_colour_test ${wxWidgets_LIBRARIES})
 add_test(NAME dbh_tree_item_colour_test COMMAND dbh_tree_item_colour_test)
 
+# Regression test for PR #857 (ArtProvider SVG bundle default sizes for embedded and installed SVGs).
+add_executable(art_provider_bundle_size_test
+    ${SOURCEDIR}/core/ArtProviderBundleSizeTest.cpp
+    ${SOURCEDIR}/core/ArtProvider.cpp
+    ${SOURCEDIR}/gui/FRStyleManager.cpp
+    ${SOURCEDIR}/gui/FRStyle.cpp
+    ${SOURCEDIR}/config/Config.cpp
+    ${SOURCEDIR}/core/Observer.cpp
+    ${SOURCEDIR}/core/Subject.cpp
+    ${SOURCEDIR}/core/FRError.cpp
+    ${SOURCEDIR}/core/StringUtils.cpp
+)
+target_link_libraries(art_provider_bundle_size_test ${wxWidgets_LIBRARIES} ${FR_LIBS})
+add_test(NAME art_provider_bundle_size_test COMMAND art_provider_bundle_size_test)
+
 # Tests that use a Firebird server if IBPP_TEST_SERVER is set, run only these
 # with "ctest -L firebird".
 set_tests_properties(

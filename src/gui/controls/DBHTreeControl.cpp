@@ -1247,6 +1247,7 @@ void DBHTreeItemData::update(Subject*)
         treeM->SetItemText(id, tivObject.getNodeText());
     if (treeM->GetItemImage(id) != tivObject.getNodeImage())
         treeM->SetItemImage(id, tivObject.getNodeImage());
+    updateTreeItemTextColour(treeM, id, tivObject.getNodeEnabled());
 
     // Defer populating/updating child nodes if the item is collapsed
     bool isExpanded = (id == treeM->GetRootItem())
@@ -1261,10 +1262,6 @@ void DBHTreeItemData::update(Subject*)
     {
         treeM->SetItemHasChildren(id, showExpander);
         treeM->SetItemBold(id, tivObject.getNodeTextBold());
-        if (!tivObject.getNodeEnabled())
-            treeM->SetItemTextColour(id, wxColour(0x080, 0x080, 0x080));
-        else
-            treeM->SetItemTextColour(id, wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT));
         return;
     }
 
@@ -1369,6 +1366,8 @@ void DBHTreeItemData::update(Subject*)
                         treeM->SetItemText(childId, tivChild.getNodeText());
                     if (treeM->GetItemImage(childId) != tivChild.getNodeImage())
                         treeM->SetItemImage(childId, tivChild.getNodeImage());
+                    updateTreeItemTextColour(treeM, childId,
+                        tivChild.getNodeEnabled());
                 }
                 prevId = childId;
             }
@@ -1394,12 +1393,6 @@ void DBHTreeItemData::update(Subject*)
         // allow for on-demand-loading of children
         treeM->SetItemHasChildren(id, tivObject.getShowNodeExpander());
         treeM->SetItemBold(id, tivObject.getNodeTextBold());
-        if (!tivObject.getNodeEnabled())
-            treeM->SetItemTextColour(id, wxColour(0x080, 0x080, 0x080));
-            //treeM->SetItemTextColour(id, wxSYS_COLOUR_GRAYTEXT);
-        else
-            treeM->SetItemTextColour(id, wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT));
-
         return;
     }
     treeM->SetItemHasChildren(id, true);
